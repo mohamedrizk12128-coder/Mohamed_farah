@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17142b">
+<title>رسالة صغيرة ليكي 💌</title>
+<style>
+:root{--night:#17142b;--pink:#f3a8c7;--gold:#f6d99a;--paper:#fff8ef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 20% 15%,#49345f 0,transparent 35%),radial-gradient(ellipse at 80% 80%,#44294c 0,transparent 40%),var(--night);display:grid;place-items:center;padding:22px;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f6d99a 1px,transparent 1px);background-size:73px 73px,113px 113px;background-position:0 0,35px 50px;opacity:.35}
+main{width:min(100%,460px);text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(25px,7vw,34px);margin:0 0 10px;color:#ffe0ec}
+.sub{color:#d8cadd;margin:0 0 28px;font-size:15px}
+.panel{background:#ffffff0d;border:1px solid #ffffff25;border-radius:24px;padding:25px 20px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(8px)}
+label{display:block;margin-bottom:12px;color:#f7dce8}
+input{width:100%;border:1px solid #ffffff35;background:#fff;color:#241b31;border-radius:13px;padding:15px;text-align:center;font-size:19px;outline:none}
+button{border:0;border-radius:13px;padding:13px 23px;margin-top:14px;background:linear-gradient(135deg,#f3a8c7,#f6d99a);color:#342039;font-size:16px;font-weight:bold;cursor:pointer}
+#error{min-height:22px;color:#ffc1d4;font-size:13px;margin-top:10px}
+.hidden{display:none!important}
+.envelope-wrap{margin:26px auto 0;max-width:340px;cursor:pointer;outline:none}
+.hint{font-size:14px;color:#ead9e5;margin:10px 0 0}
+.envelope{height:190px;position:relative;background:#d88eae;border-radius:12px;box-shadow:0 16px 35px #0005;overflow:hidden;transition:transform .3s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e9a9c2,#bf7198);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{position:absolute;inset:0;background:#f0bfd0;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;top:76px;left:calc(50% - 20px);width:40px;height:40px;border-radius:50%;background:#f6d99a;color:#77425d;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 7px #75435b55;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open{transform:translateY(7px)}
+.letter{margin:20px auto 0;text-align:right;background:var(--paper);color:#4a3040;border-radius:16px;padding:23px 20px;line-height:2.05;font-size:16px;box-shadow:0 15px 35px #0005;animation:appear .7s ease both}
+.letter p{margin:0;white-space:pre-wrap}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+footer{color:#b9a9bd;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <h1>في حاجة صغيرة مستنياكي 💌</h1>
+  <p class="sub">رسالة مخصوص ليكي… بس الأول افتحيها بالباسورد</p>
+  <section class="panel" id="login">
+    <label for="password">اكتبي الباسورد هنا</label>
+    <input id="password" type="password" inputmode="text" placeholder="الباسورد" autocomplete="off">
+    <button id="unlock">افتحي الرسالة</button>
+    <div id="error" aria-live="polite"></div>
+  </section>
+  <section id="inside" class="hidden">
+    <div class="envelope-wrap" id="openWrap" role="button" tabindex="0" aria-label="افتحي الظرف">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div><div class="seal">♥</div>
+      </div>
+      <p class="hint" id="hint">اضغطي على الظرف عشان تفتحيه</p>
+    </div>
+    <article class="letter hidden" id="letter">
+      <p>عارف يا قلب عمو محمد اني زعلتك و عارف انك مدياقه مني بس مش عايزك تزعلي انا عياز اقولك انك مهمه عندي اوي و غاليه اوي كمان و حنينه معيا اوي و طيوبه و كيوت بشكل ما يتوصفش عايزك تخشي معيا السنه الجديده و ميكونش في اي حاجه في قلبك مدايقي منك ربنا يخليكي ليا يا ندوشتي و تفضلي موجوده طول العمر</p>
+    </article>
+  </section>
+  <footer>رسالة صغيرة طالعة من القلب ✨</footer>
+</main>
+<script>
+const pass = document.getElementById('password');
+const login = document.getElementById('login');
+const inside = document.getElementById('inside');
+const error = document.getElementById('error');
+function unlock(){
+  if(pass.value.trim() === '17/3/2014'){
+    login.classList.add('hidden'); inside.classList.remove('hidden');
+  }else{
+    error.textContent='الباسورد مش مظبوط، جربي تاني ❤️';
+    pass.value=''; pass.focus();
+  }
+}
+document.getElementById('unlock').addEventListener('click',unlock);
+pass.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function openLetter(){
+  const env=document.getElementById('envelope');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  document.getElementById('hint').textContent='الرسالة اتفتحت ❤️';
+  setTimeout(()=>document.getElementById('letter').classList.remove('hidden'),500);
+}
+document.getElementById('openWrap').addEventListener('click',openLetter);
+document.getElementById('openWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+</script>
+</body>
+</html>
