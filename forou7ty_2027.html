@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eee9">
+<title>فروحتي | حكايتنا في 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
+:root{--cream:#fbf4ee;--paper:#fffaf6;--rose:#c87982;--rose2:#e8b9b8;--wine:#7d3f4b;--gold:#b58b58;--ink:#51383a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(circle at 15% 12%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 75%,#e8c9c2 0 1px,transparent 2px),linear-gradient(145deg,#fbf5ef,#f3e1dc);background-size:130px 130px,170px 170px,auto;overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:26px 16px}
+.panel{width:min(100%,560px);background:rgba(255,250,246,.88);border:1px solid #e7cfc6;border-radius:28px;box-shadow:0 22px 70px #89545a18;padding:clamp(24px,6vw,48px);text-align:center;position:relative;overflow:hidden}
+.panel:before,.panel:after{content:"❀";position:absolute;color:#d8a6a3;font-size:35px;opacity:.55}.panel:before{top:13px;right:20px}.panel:after{bottom:10px;left:20px}
+.eyebrow{letter-spacing:2px;color:var(--gold);font-size:12px;font-weight:700}
+h1{font-family:'Amiri',serif;font-size:clamp(34px,8vw,52px);line-height:1.25;color:var(--wine);margin:14px 0}
+p{line-height:2;font-size:15px}
+.small{font-size:13px;color:#987b79}
+input{width:100%;padding:15px 16px;border:1px solid #e3c9c4;border-radius:14px;background:#fffdfb;font:inherit;text-align:center;color:var(--ink);outline:none;margin:14px 0}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c8798220}
+button{border:0;border-radius:999px;padding:13px 27px;background:linear-gradient(135deg,#c87982,#a95f6b);color:white;font:600 15px 'Cairo';cursor:pointer;box-shadow:0 8px 20px #a95f6b35;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.hidden{display:none!important}
+.error{color:#a34450;min-height:24px;font-size:13px}
+.date{color:var(--gold);font-weight:700;font-size:15px;margin:12px 0 24px}
+.envelope-wrap{margin:30px auto 18px;width:min(100%,310px);height:205px;position:relative;cursor:pointer;perspective:900px}
+.envelope{position:absolute;inset:25px 0 0;background:#e7bfc0;border-radius:8px;box-shadow:0 12px 28px #874c5425;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d69da2 50% 51%,transparent 52%),linear-gradient(215deg,transparent 49%,#d69da2 50% 51%,transparent 52%)}
+.flap{position:absolute;top:25px;left:0;width:100%;height:120px;background:#d99fa5;clip-path:polygon(0 0,100% 0,50% 78%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;top:105px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#a65e69;color:#fff4ed;border:2px solid #e7c6a0;font-size:22px;transition:.4s}
+.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0;transform:scale(.5)}
+.letter{background:#fffaf4;border:1px solid #ead8c9;border-radius:18px;padding:25px 22px;text-align:right;box-shadow:inset 0 0 35px #d7b9a51a}
+.letter h2{text-align:center;font-family:'Amiri',serif;color:var(--wine);font-size:31px;margin:0 0 5px}
+.letter .body{white-space:pre-line;font-family:'Amiri',serif;font-size:20px;line-height:2.05;color:#533b3d}
+.signature{text-align:center;color:var(--wine);font-family:'Amiri',serif;font-size:24px;margin-top:22px}
+.rose{font-size:26px;color:var(--rose);margin:10px}
+.footer{margin-top:22px;color:#a58a82;font-size:11px}
+.promise{font-family:'Amiri',serif;font-size:25px;line-height:1.9;color:var(--wine);margin:25px 0}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="gate">
+<div class="eyebrow">حكاية صغيرة.. بقلب كبير</div>
+<h1>لفروحتي ❤️</h1>
+<p>في حاجة صغيرة مستنياكي جوّه…<br>بس الأول، افتحيها بالباسورد.</p>
+<input id="password" type="password" inputmode="numeric" placeholder="اكتبي الباسورد هنا" aria-label="الباسورد">
+<button onclick="unlock()">افتحي المفاجأة</button>
+<div class="error" id="error"></div>
+<div class="footer">صُنعت بكل الحب · 2027</div>
+</section>
+
+<section class="panel hidden" id="intro">
+<div class="eyebrow">إلى صاحبة الحكاية</div>
+<h1>فروحتي، دي ليكي ❤️</h1>
+<p>قبل ما نبدأ سنة جديدة، فيه كلام نفسي يوصلك…<br>اضغطي على الظرف وافتحي رسالتي.</p>
+<div class="date">٢ سبتمبر ٢٠٢٥ — بداية حكايتنا</div>
+<div class="envelope-wrap" onclick="openEnvelope()" aria-label="افتحي الظرف">
+<div class="envelope" id="env"></div><div class="flap" id="flap"></div><div class="seal">♥</div>
+</div>
+<button onclick="openEnvelope()">افتحي الظرف</button>
+<div class="footer">رسالة مخصوص ليكي</div>
+</section>
+
+<section class="panel hidden" id="letterPage">
+<div class="eyebrow">كلام من قلبي ليكي</div>
+<h1>إلى فروحتي</h1>
+<div class="date">٢ سبتمبر ٢٠٢٥</div>
+<article class="letter">
+<h2>فروحتي ❤️</h2>
+<div class="body">يوم 2 سبتمبر بدأ أول يوم حبينا فيه بعض واعترفنا بحبنا. أول يوم حسيت إني عايش، وإن فيه حد في حياتي معايا وبيحبني.
+
+عارف إن السنة الفاتت كانت فيها مشاكل كتير وخناقات، بس كملنا مع بعض مهما حصل، وعايز أكمل معاكي ميت سنة قدام، لحد ما نبقى أنا وإنتي مع بعض ونحب بعض، وتكون سنة حلوة معاكي.
+
+إنتي أول حد حبني بجد، اهتم بأبسط حاجات فيا، وخلاني شخص أنا عمري ما كنت أتخيل إني أبقى أنا من غيرك ولا حاجة.
+
+إنتي سبب فرحتي، إنتي اللي بتخليني في عز الزعل فرحان. أنا نفسي نفضل مع بعض طول العمر ونكمل مع بعض.
+
+عايزك تكوني ليا، ونفضل نختار بعض ونكون لبعض بإرادتنا.
+
+أنا بعشقك بكل تفاصيلك: صوتك، كلامك، طريقتك، عيونك، جمالك، وكل حاجة فيكي بحبها.
+
+إنتي سر كل حاجة حلوة في حياتي كلها، ويا رب يا رب تفضلي معايا طول عمري.</div>
+<div class="signature">من عشيقك، محمد ❤️</div>
+</article>
+<div class="rose">❀</div>
+<button onclick="showPromise()">كمّلي للآخر</button>
+</section>
+
+<section class="panel hidden" id="promise">
+<div class="eyebrow">صفحة جديدة بتبدأ</div>
+<h1>وعدي ليكي في 2027</h1>
+<div class="rose">🌹</div>
+<div class="promise">أتمنى تكون سنة مليانة راحة وضحك وذكريات حلوة، ونفضل ندي حكايتنا فرصة تكبر، ونختار بعض كل يوم…<br>كل سنة وإنتي في حياتي يا فروحتي ❤️</div>
+<p class="small">٢٤ ديسمبر؟ لا… دي حكايتنا، وملهاش تاريخ نهاية.</p>
+<button onclick="restart()">ارجعي لأول الصفحة</button>
+<div class="footer">بكل الحب · محمد</div>
+</section>
+</main>
+<script>
+const PASS='20/6/2013';
+function unlock(){const v=document.getElementById('password').value.trim();if(v===PASS){show('gate','intro')}else{document.getElementById('error').textContent='الباسورد مش مظبوط، جربي تاني ❤️'}}
+function show(a,b){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden')}
+function openEnvelope(){document.getElementById('env').classList.add('open');document.getElementById('flap').style.transform='rotateX(180deg)';setTimeout(()=>show('intro','letterPage'),650)}
+function showPromise(){show('letterPage','promise')}
+function restart(){['intro','letterPage','promise'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('gate').classList.remove('hidden');document.getElementById('password').value='';document.getElementById('error').textContent=''}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
