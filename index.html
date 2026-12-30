@@ -3,40 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8eee9">
+<meta name="theme-color" content="#21080d">
 <title>فروحتي | حكايتنا في 2027</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
-:root{--cream:#fbf4ee;--paper:#fffaf6;--rose:#c87982;--rose2:#e8b9b8;--wine:#7d3f4b;--gold:#b58b58;--ink:#51383a}
+:root{--bg:#16070b;--panel:#260d14;--panel2:#32121b;--paper:#fff7f0;--red:#a81732;--red2:#d63b55;--wine:#681326;--gold:#d8b477;--ink:#f8e8e4;--muted:#d1aaa9}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(circle at 15% 12%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 75%,#e8c9c2 0 1px,transparent 2px),linear-gradient(145deg,#fbf5ef,#f3e1dc);background-size:130px 130px,170px 170px,auto;overflow-x:hidden}
-main{min-height:100vh;display:grid;place-items:center;padding:26px 16px}
-.panel{width:min(100%,560px);background:rgba(255,250,246,.88);border:1px solid #e7cfc6;border-radius:28px;box-shadow:0 22px 70px #89545a18;padding:clamp(24px,6vw,48px);text-align:center;position:relative;overflow:hidden}
-.panel:before,.panel:after{content:"❀";position:absolute;color:#d8a6a3;font-size:35px;opacity:.55}.panel:before{top:13px;right:20px}.panel:after{bottom:10px;left:20px}
-.eyebrow{letter-spacing:2px;color:var(--gold);font-size:12px;font-weight:700}
-h1{font-family:'Amiri',serif;font-size:clamp(34px,8vw,52px);line-height:1.25;color:var(--wine);margin:14px 0}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% 0%,#521323 0,transparent 48%),radial-gradient(circle at 12% 80%,#4a1020 0,transparent 25%),linear-gradient(145deg,#120509,#260a12 55%,#100408);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#ffd9d4 1px,transparent 1.5px);background-size:46px 46px;z-index:-1}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 15px}
+.panel{width:min(100%,650px);background:linear-gradient(145deg,rgba(54,17,29,.96),rgba(30,9,16,.97));border:1px solid #8b3449;border-radius:28px;box-shadow:0 22px 70px #0008,0 0 32px #a817321c;padding:clamp(23px,5vw,44px);text-align:center;position:relative;overflow:hidden;animation:arrive .75s ease both}
+.panel:before,.panel:after{content:"🌹";position:absolute;font-size:25px;opacity:.25;filter:drop-shadow(0 0 8px #e14a63);animation:float 5s ease-in-out infinite}.panel:before{top:12px;right:15px}.panel:after{bottom:10px;left:15px;animation-delay:1.5s}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes petal{0%{transform:translateY(-12vh) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.65}100%{transform:translateY(110vh) rotate(520deg);opacity:0}}
+.petal{position:fixed;top:-35px;z-index:5;pointer-events:none;color:#e0445e;animation:petal linear forwards;text-shadow:0 0 10px #f35b70}
+.eyebrow{letter-spacing:1px;color:var(--gold);font-size:12px;font-weight:700}
+h1{font-family:'Amiri',serif;font-size:clamp(34px,8vw,51px);line-height:1.25;color:#ffd9d1;margin:14px 0;text-shadow:0 0 22px #e83b5a35}
+h2{font-family:'Amiri',serif;color:var(--wine);font-size:30px;margin:0 0 8px}
 p{line-height:2;font-size:15px}
-.small{font-size:13px;color:#987b79}
-input{width:100%;padding:15px 16px;border:1px solid #e3c9c4;border-radius:14px;background:#fffdfb;font:inherit;text-align:center;color:var(--ink);outline:none;margin:14px 0}
-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c8798220}
-button{border:0;border-radius:999px;padding:13px 27px;background:linear-gradient(135deg,#c87982,#a95f6b);color:white;font:600 15px 'Cairo';cursor:pointer;box-shadow:0 8px 20px #a95f6b35;transition:.2s}
-button:hover{transform:translateY(-2px)}
-.hidden{display:none!important}
-.error{color:#a34450;min-height:24px;font-size:13px}
-.date{color:var(--gold);font-weight:700;font-size:15px;margin:12px 0 24px}
-.envelope-wrap{margin:30px auto 18px;width:min(100%,310px);height:205px;position:relative;cursor:pointer;perspective:900px}
-.envelope{position:absolute;inset:25px 0 0;background:#e7bfc0;border-radius:8px;box-shadow:0 12px 28px #874c5425;overflow:hidden}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d69da2 50% 51%,transparent 52%),linear-gradient(215deg,transparent 49%,#d69da2 50% 51%,transparent 52%)}
-.flap{position:absolute;top:25px;left:0;width:100%;height:120px;background:#d99fa5;clip-path:polygon(0 0,100% 0,50% 78%);transform-origin:top;transition:transform .8s;z-index:3}
-.seal{position:absolute;z-index:4;top:105px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#a65e69;color:#fff4ed;border:2px solid #e7c6a0;font-size:22px;transition:.4s}
+.small{font-size:13px;color:var(--muted)}
+button{border:1px solid #ed8493;border-radius:999px;padding:12px 23px;background:linear-gradient(135deg,#c72b49,#7d1029);color:#fff;font:600 14px 'Cairo';cursor:pointer;box-shadow:0 8px 22px #9e183b45;transition:.22s;margin:5px}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+input{width:100%;padding:14px;border:1px solid #9b4557;border-radius:14px;background:#fff8f5;font:inherit;text-align:center;color:#421321;outline:none;margin:14px 0}
+input:focus{box-shadow:0 0 0 3px #d63b5533}
+.hidden{display:none!important}.error{color:#ff9baa;min-height:24px;font-size:13px}
+.date{color:var(--gold);font-weight:700;font-size:14px;margin:12px 0 22px}
+.footer{margin-top:22px;color:#c28c94;font-size:11px}
+.rose{font-size:28px;color:#ed536b;margin:12px;filter:drop-shadow(0 0 9px #d82c4b)}
+.envelope-wrap{margin:27px auto 13px;width:min(100%,300px);height:190px;position:relative;cursor:pointer;perspective:900px}
+.envelope{position:absolute;inset:25px 0 0;background:linear-gradient(135deg,#b91f3d,#741027);border:1px solid #e77789;border-radius:9px;box-shadow:0 12px 30px #0005;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#4c0b1b 50% 51%,transparent 52%),linear-gradient(215deg,transparent 49%,#4c0b1b 50% 51%,transparent 52%)}
+.flap{position:absolute;top:25px;left:0;width:100%;height:120px;background:#d33b58;clip-path:polygon(0 0,100% 0,50% 78%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;top:102px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#650d25;color:#fff4ed;border:2px solid #e6c18b;font-size:22px;transition:.4s}
 .envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0;transform:scale(.5)}
-.letter{background:#fffaf4;border:1px solid #ead8c9;border-radius:18px;padding:25px 22px;text-align:right;box-shadow:inset 0 0 35px #d7b9a51a}
-.letter h2{text-align:center;font-family:'Amiri',serif;color:var(--wine);font-size:31px;margin:0 0 5px}
-.letter .body{white-space:pre-line;font-family:'Amiri',serif;font-size:20px;line-height:2.05;color:#533b3d}
-.signature{text-align:center;color:var(--wine);font-family:'Amiri',serif;font-size:24px;margin-top:22px}
-.rose{font-size:26px;color:var(--rose);margin:10px}
-.footer{margin-top:22px;color:#a58a82;font-size:11px}
-.promise{font-family:'Amiri',serif;font-size:25px;line-height:1.9;color:var(--wine);margin:25px 0}
+.letter{background:var(--paper);border:1px solid #e7c5b6;border-radius:18px;padding:24px 20px;text-align:right;box-shadow:inset 0 0 35px #d7b9a51a;color:#57303a}
+.letter h2{text-align:center}.letter .body{white-space:pre-line;font-family:'Amiri',serif;font-size:20px;line-height:2.05;color:#53313a}
+.signature{text-align:center;color:var(--wine);font-family:'Amiri',serif;font-size:23px;margin-top:20px}
+.promise{font-family:'Amiri',serif;font-size:24px;line-height:1.9;color:#ffe0d9;margin:22px 0}
+.section{width:min(100%,650px);margin:18px auto;background:linear-gradient(145deg,#2c0e18ed,#1d0910f2);border:1px solid #783047;border-radius:24px;padding:25px 20px;box-shadow:0 15px 45px #0005;text-align:center}
+.section h2{color:#ffd9d1}.section p{color:#f1d5d2}
+.rose-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px auto;max-width:420px}
+.rose-point{border:1px solid #7e3044;border-radius:17px;background:#3b101d;padding:13px 5px;cursor:pointer;transition:.2s}
+.rose-point:hover{transform:translateY(-4px);background:#551326}
+.rose-point span{display:block;font-size:29px}.rose-point small{color:#f3c5c5}
+#roseMessage{min-height:65px;border:1px dashed #9d5263;border-radius:15px;padding:12px;color:#ffe1dc;line-height:1.9}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.countbox{background:#3a101e;border:1px solid #813047;border-radius:15px;padding:13px 5px}
+.countbox strong{display:block;font-size:25px;color:#ffd0c9;font-family:Georgia,serif}.countbox span{font-size:12px;color:#d9aab0}
+.secret-card{background:#fff6f0;color:#5b2432;border-radius:18px;padding:22px;margin-top:16px}
+.secret-card p{color:#5b2432}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px}
+.nav button{font-size:12px;padding:8px 13px;background:#451323;border-color:#8f3c52}
+@media(max-width:420px){.rose-map{gap:7px}.rose-point{padding:10px 2px}.counter{gap:5px}.countbox strong{font-size:21px}.letter{padding:20px 15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -84,8 +105,41 @@ button:hover{transform:translateY(-2px)}
 إنتي سر كل حاجة حلوة في حياتي كلها، ويا رب يا رب تفضلي معايا طول عمري.</div>
 <div class="signature">من عشيقك، محمد ❤️</div>
 </article>
-<div class="rose">❀</div>
-<button onclick="showPromise()">كمّلي للآخر</button>
+<div class="rose">🌹</div>
+<button onclick="show('letterPage','secondIntro')">في رسالة تانية ليكي ❤️</button>
+</section>
+
+<section class="panel hidden" id="secondIntro">
+<div class="eyebrow">رسالة تانية من القلب</div>
+<h1>في كلام كمان نفسي أقوله</h1>
+<p>ظرف تاني… وكلام مختلف، لكنه صادق.</p>
+<div class="envelope-wrap" onclick="openSecondEnvelope()">
+<div class="envelope" id="env2"></div><div class="flap" id="flap2"></div><div class="seal">🌹</div>
+</div>
+<button onclick="openSecondEnvelope()">افتحي الرسالة التانية</button>
+</section>
+
+<section class="panel hidden" id="secondLetter">
+<div class="eyebrow">رسالة مخصوص ليكي</div>
+<h1>أنا آسف ❤️</h1>
+<article class="letter">
+<h2>كلام من قلبي ليكي</h2>
+<div class="body">أنا آسف، عارف إنك مبقتيش تحسي بنفس المشاعر ناحيتي، وعارف إن أنا السبب في حاجات كتير وصلتنا لكده، وأنا آسف من قلبي.
+
+بس أنا لسه عندي مشاعر ليكي، وكل يوم مشاعري بتزيد، وكل يوم بحبك أكتر من اليوم اللي قبله.
+
+إنتِ الحاجة اللي بتنور يومي وحياتي، وإنتِ من أكتر الناس المميزة والحلوة في حياتي. هتفضلي دايمًا إنسانة حنينة وطيبة وغالية عندي.
+
+أنا بحبك أوي، وبعشق تفاصيلك، وآسف على كل مرة كنت فيها سبب في زعلك أو وجع قلبك.
+
+أنا مش عايز أوعدك بكلام وخلاص، أنا عايز أثبتلك بأفعالي إني أقدر أصلح اللي بوظته، وأرجع ثقتك فيا واحدة واحدة.
+
+أنا لسه متمسك بالأمل إننا نقدر نصلح اللي بينا، بس مشاعرك وقرارك مهمين عندي، ومش عايز أحسسك بأي ضغط.
+
+بحبك، وآسف من قلبي. ❤️</div>
+<div class="signature">من محمد ❤️</div>
+</article>
+<button onclick="show('secondLetter','promise')">كمّلي الحكاية 🌹</button>
 </section>
 
 <section class="panel hidden" id="promise">
@@ -93,19 +147,73 @@ button:hover{transform:translateY(-2px)}
 <h1>وعدي ليكي في 2027</h1>
 <div class="rose">🌹</div>
 <div class="promise">أتمنى تكون سنة مليانة راحة وضحك وذكريات حلوة، ونفضل ندي حكايتنا فرصة تكبر، ونختار بعض كل يوم…<br>كل سنة وإنتي في حياتي يا فروحتي ❤️</div>
-<p class="small">٢٤ ديسمبر؟ لا… دي حكايتنا، وملهاش تاريخ نهاية.</p>
-<button onclick="restart()">ارجعي لأول الصفحة</button>
+<p class="small">٢ سبتمبر ٢٠٢٥ — بداية حكايتنا.</p>
+<div class="nav">
+<button onclick="go('roseSection')">حديقة الورد 🌹</button>
+<button onclick="go('timeSection')">عداد الأيام</button>
+<button onclick="go('secretSection')">الغرفة السرية 🔐</button>
+</div>
 <div class="footer">بكل الحب · محمد</div>
 </section>
 </main>
+
+<section class="section hidden" id="roseSection">
+<div class="eyebrow">OUR LITTLE ROSE GARDEN</div>
+<h2>خريطة الورد 🌹</h2>
+<p>كل وردة وراها كلمة صغيرة… اختاري وردة.</p>
+<div class="rose-map">
+<button class="rose-point" onclick="roseNote(0)"><span>🌹</span><small>وردة البداية</small></button>
+<button class="rose-point" onclick="roseNote(1)"><span>🌹</span><small>وردة الامتنان</small></button>
+<button class="rose-point" onclick="roseNote(2)"><span>🌹</span><small>وردة الابتسامة</small></button>
+<button class="rose-point" onclick="roseNote(3)"><span>🌹</span><small>وردة الذكريات</small></button>
+<button class="rose-point" onclick="roseNote(4)"><span>🌹</span><small>وردة الأمل</small></button>
+<button class="rose-point" onclick="roseNote(5)"><span>🌹</span><small>وردة خاصة</small></button>
+</div>
+<div id="roseMessage">اختاري وردة عشان تظهر رسالتها هنا ❤️</div>
+<button onclick="go('timeSection')">روحي لعداد الأيام</button>
+</section>
+
+<section class="section hidden" id="timeSection">
+<div class="eyebrow">SINCE SEPTEMBER 2, 2025</div>
+<h2>حكايتنا بقالها قد إيه؟</h2>
+<p>من يوم ٢ سبتمبر ٢٠٢٥ لحد النهارده.</p>
+<div class="counter">
+<div class="countbox"><strong id="days">—</strong><span>يوم</span></div>
+<div class="countbox"><strong id="hours">—</strong><span>ساعة</span></div>
+<div class="countbox"><strong id="minutes">—</strong><span>دقيقة</span></div>
+</div>
+<p class="small">العداد بيتحدّث تلقائيًا على جهازك.</p>
+<button onclick="go('secretSection')">اكتشفي المفاجأة 🔐</button>
+</section>
+
+<section class="section hidden" id="secretSection">
+<div class="eyebrow">A LITTLE SECRET PLACE</div>
+<h2>الغرفة السرية 🔐</h2>
+<p>مكان صغير مخبّي رسالة أخيرة مخصوص ليكي.</p>
+<button id="secretBtn" onclick="openSecret()">افتحي الغرفة</button>
+<div id="secretContent" class="secret-card hidden">
+<div class="rose">🌹</div>
+<h2>إنتِ تستاهلي أيام حلوة</h2>
+<p>أتمنى تلاقي في كل يوم سبب يفرّح قلبك، وتفضلي فاكرة إنك إنسانة غالية وتستاهلي التقدير والراحة والاهتمام. شكرًا على كل لحظة حلوة كانت جزء من حكايتنا. ❤️</p>
+<p><strong>— محمد</strong></p>
+</div>
+<button onclick="go('roseSection')">ارجعي لحديقة الورد</button>
+</section>
+
 <script>
 const PASS='20/6/2013';
-function unlock(){const v=document.getElementById('password').value.trim();if(v===PASS){show('gate','intro')}else{document.getElementById('error').textContent='الباسورد مش مظبوط، جربي تاني ❤️'}}
-function show(a,b){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden')}
+const startDate=new Date(2025,8,2,0,0,0);
+function unlock(){const v=document.getElementById('password').value.trim();if(v===PASS){show('gate','intro');petals(18)}else{document.getElementById('error').textContent='الباسورد مش مظبوط، جربي تاني ❤️'}}
+function show(a,b){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function openEnvelope(){document.getElementById('env').classList.add('open');document.getElementById('flap').style.transform='rotateX(180deg)';setTimeout(()=>show('intro','letterPage'),650)}
-function showPromise(){show('letterPage','promise')}
-function restart(){['intro','letterPage','promise'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('gate').classList.remove('hidden');document.getElementById('password').value='';document.getElementById('error').textContent=''}
+function openSecondEnvelope(){document.getElementById('env2').classList.add('open');document.getElementById('flap2').style.transform='rotateX(180deg)';setTimeout(()=>show('secondIntro','secondLetter'),650)}
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));const el=document.getElementById(id);el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'})}
+function roseNote(n){const notes=['من يوم ٢ سبتمبر ٢٠٢٥ بدأت حكاية ليها مكانة خاصة عندي. 🌹','شكرًا على كل لحظة حلوة وعلى كل حاجة اتعلمتها من وجودك. ❤️','أتمنى ابتسامتك تفضل منوّرة أيامك، سواء كنت قريبة أو بعيدة.','في تفاصيل صغيرة من حكايتنا لسه فاكرها وبقدّرها.','أتمنى نقدر نبدأ من جديد بهدوء، ونبني ثقة حقيقية بالأفعال.','الوردة دي بتفكّرك إنك تستاهلي الحب والاحترام والراحة. 🌹'];document.getElementById('roseMessage').textContent=notes[n]}
+function updateCounter(){const diff=Math.max(0,Date.now()-startDate.getTime());const totalMinutes=Math.floor(diff/60000);document.getElementById('days').textContent=Math.floor(totalMinutes/1440).toLocaleString('ar-EG');document.getElementById('hours').textContent=(Math.floor(totalMinutes/60)%24).toLocaleString('ar-EG');document.getElementById('minutes').textContent=(totalMinutes%60).toLocaleString('ar-EG')}
+function openSecret(){document.getElementById('secretContent').classList.remove('hidden');document.getElementById('secretBtn').classList.add('hidden');petals(12)}
+function petals(n){for(let i=0;i<n;i++){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'🌹':'♥';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.animationDelay=(Math.random()*2)+'s';p.style.fontSize=(13+Math.random()*15)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),14000)}}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+updateCounter();setInterval(updateCounter,60000);
 </script>
 </body>
 </html>
